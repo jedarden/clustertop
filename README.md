@@ -189,8 +189,18 @@ than by a credential.
 
 ## CI
 
-CI runs on **Argo Workflows in `iad-ci`** (GitHub Actions are disabled
-org-wide; the pipeline is modeled on domain-check's — see
+CI runs on **Argo Workflows on ardenone-cluster, namespace `ci`** (GitHub
+Actions are disabled org-wide; iad-ci, where this pipeline originally ran, is
+retired as of 2026-12-08). Triggers come from the shared ci-generic Sensor
+(`declarative-config/k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`)
+via Forgejo push webhooks to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`,
+using the vendored `argo-ci-templates` library in
+`declarative-config/k8s/ardenone-cluster/ci/`. Status, read-only:
+`kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`.
+
+**Status:** clustertop's pipeline is **NEEDS-PORT on ardenone-cluster, tracked
+by declarat-33d4f455** (`declarative-config/docs/spot-exit/ci-move-list.md`
+row 29). The intended contract (originally modeled on domain-check's — see
 `docs/research/ci-pipeline-pattern.md`):
 
 - **Push to `main`** → `quality-gate`: `go vet ./...` and `go test -race ./...`

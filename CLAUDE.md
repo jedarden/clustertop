@@ -8,9 +8,13 @@ go vet ./...
 go test ./...
 ```
 
-CI runs the same two gate commands (`go vet ./...`, `go test -race ./...`) in
-`iad-ci` on every push to `main`. Run them locally before committing — a
-failing gate on `main` is a broken build for anyone who pulls.
+CI's gate is the same two commands (`go vet ./...`, `go test -race ./...`).
+CI belongs on the **ardenone-cluster Argo Workflows `ci` lane**; iad-ci is
+retired (hard stop 2026-12-08) and nothing should depend on it. clustertop's
+pipeline is **NEEDS-PORT on ardenone-cluster, tracked by declarat-33d4f455**
+(`declarative-config/docs/spot-exit/ci-move-list.md` row 29), so until it is
+ported no CI runs on push. Run the gate locally before committing — a failing
+gate on `main` is a broken build for anyone who pulls.
 
 ## Commit conventions
 
